@@ -113,6 +113,7 @@ export function useCrackpot() {
   const account = useRef<string | null>(null);
   const lastRoundId = useRef<number | null>(null);
   const decrypting = useRef(false);
+  const revealing = useRef(new Map<number, Promise<number[]>>());
 
   const ready = Boolean(deployment);
 
@@ -495,8 +496,15 @@ export function useCrackpot() {
     if (known) return known;
     const ethereum = injected();
     if (!ethereum || target.settledAt === 0) return undefined;
-    const result = await decryptPublic(getSdk(ethereum), target.codeHandles, { attempts: 6 });
-    const code = result.values.map(Number);
+    // One relayer request per round, shared by every caller.
+    let pending = revealing.current.get(target.id);
+    if (!pending) {
+      pending = decryptPublic(getSdk(ethereum), target.codeHandles, { attempts: 6 })
+        .then((result) => result.values.map(Number))
+        .finally(() => revealing.current.delete(target.id));
+      revealing.current.set(target.id, pending);
+    }
+    const code = await pending;
     codes.current.set(target.id, code);
     setHistory((current) => current.map((item) => (item.id === target.id ? { ...item, code } : item)));
     return code;

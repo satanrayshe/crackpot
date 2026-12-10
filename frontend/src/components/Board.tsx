@@ -115,7 +115,6 @@ export function Board({ game }: { game: Crackpot }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [canPlay, push, pop, submit]);
 
-
   const solved = useMemo(
     () =>
       attempts.filter(

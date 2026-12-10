@@ -369,7 +369,9 @@ export default function App() {
         ) : (
           <section id="play" className="play">
             <Safe round={round} me={me} />
-            <div className="panel">{playing ? <Board key={round?.id ?? 0} game={game} /> : <Onboarding game={game} />}</div>
+            <div className="panel">
+              {playing ? <Board key={round?.id ?? 0} game={game} /> : <Onboarding game={game} />}
+            </div>
           </section>
         )}
 

@@ -4,8 +4,10 @@
 clue and the pot itself stay encrypted on-chain with fully homomorphic encryption (FHE).
 
 - **Play:** **DEMO_URL**
-- **Game contract:** [`__GAME__`](https://sepolia.etherscan.io/address/__GAME__)
-- **CHIP token (ERC-7984):** [`__CHIPS__`](https://sepolia.etherscan.io/address/__CHIPS__)
+- **Game contract:**
+  [`0x430c5e9375c4B7579c37A9D406B43C8bbe1C1fEd`](https://sepolia.etherscan.io/address/0x430c5e9375c4B7579c37A9D406B43C8bbe1C1fEd)
+- **CHIP token (ERC-7984):**
+  [`0x99851b4ef9CA9d36D95a56196DBa4AA3212EB12d`](https://sepolia.etherscan.io/address/0x99851b4ef9CA9d36D95a56196DBa4AA3212EB12d)
 
 > This project is not audited, endorsed or operated by Zama. Use at your own risk.
 
@@ -99,7 +101,7 @@ sequenceDiagram
 Built with `@fhevm/solidity` 0.11.1 and OpenZeppelin Confidential Contracts 0.5.3, from the official FHEVM Hardhat
 template. The frontend uses the Zama SDK (`@zama-fhe/sdk`) for input encryption, user decryption and public decryption.
 
-A guess costs about 1.6M gas: 16 encrypted equality checks, the clue packing and one confidential transfer.
+A guess costs about 4.2M gas on Sepolia: 16 encrypted equality checks, the clue packing and one confidential transfer.
 
 ## Run it yourself
 

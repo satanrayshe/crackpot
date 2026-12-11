@@ -1,1 +1,8 @@
-{}
+{
+  "11155111": {
+    "network": "sepolia",
+    "crackpot": "0x430c5e9375c4B7579c37A9D406B43C8bbe1C1fEd",
+    "chips": "0x99851b4ef9CA9d36D95a56196DBa4AA3212EB12d",
+    "deployBlock": 12315943
+  }
+}
